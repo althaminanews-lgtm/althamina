@@ -42,6 +42,7 @@
     <button class="nv on" data-v="list">📰 الأخبار</button>
     <button class="nv" data-v="edit" id="nvNew">➕ خبر جديد</button>
     <button class="nv" data-v="media">🗂 الوسائط</button>
+    <button class="nv" data-v="cats">🗂 الأقسام</button>
     <button class="nv" data-v="settings">⚙️ إعدادات الموقع</button>
     <div class="sp"></div>
     <a class="nv" href="./" target="_blank">🌐 عرض الموقع</a>
@@ -67,7 +68,7 @@
         <label>الملخص<textarea name="summary" rows="2" maxlength="400"></textarea></label>
         <label>نص الخبر<textarea name="body" rows="9"></textarea></label>
         <div class="row">
-          <label>القسم<select name="category" id="eCat"></select></label>
+          <label>القسم <button type="button" id="eCatAdd" style="color:var(--red);font-weight:800;font-size:.85rem">➕ قسم جديد</button><select name="category" id="eCat"></select></label>
           <label>الكاتب<input name="author"></label>
           <label>التاريخ<input type="datetime-local" name="date"></label>
         </div>
@@ -95,6 +96,12 @@
     <div class="view" id="v-media" hidden>
       <div class="bar"><h2>ملفات الوسائط في GitHub</h2><button class="btn sm" id="mRef">تحديث</button></div>
       <div id="mlist" class="mgrid"></div>
+    </div>
+    <!-- cats -->
+    <div class="view" id="v-cats" hidden>
+      <div class="bar"><h2>إدارة الأقسام</h2></div>
+      <div class="panel" style="margin-bottom:16px"><div class="row" style="grid-template-columns:1fr auto"><label>قسم جديد<input id="catNew" placeholder="مثال: تكنولوجيا"></label><button type="button" class="btn" id="catAdd">➕ إضافة قسم</button></div></div>
+      <div id="catList" class="alist"></div>
     </div>
     <!-- settings -->
     <div class="view" id="v-settings" hidden>
