@@ -171,7 +171,7 @@ const FS=$('#fSet');
 function fillSettings(){
   ['name','nameEn','tagline','about','contactEmail'].forEach(k=>FS[k].value=SITE[k]||'');FS.primary.value=SITE.primary||'#D61122';
   FS.categories.value=(SITE.categories||[]).join('\n');FS.ticker.value=(SITE.ticker||[]).join('\n');
-  Object.keys({facebook:1,instagram:1,x:1,youtube:1,telegram:1,tiktok:1}).forEach(k=>FS['s_'+k].value=(SITE.social||{})[k]||'');
+  Object.keys({facebook:1,instagram:1,x:1,youtube:1,telegram:1,tiktok:1,whatsapp:1}).forEach(k=>FS['s_'+k].value=(SITE.social||{})[k]||'');
   $('#sLogo').src=rawUrl(SITE.logo||'assets/img/icon.svg');
 }
 let logoBlob=null;$('#fLogo').onchange=e=>{logoBlob=e.target.files[0];if(logoBlob)$('#sLogo').src=URL.createObjectURL(logoBlob);};
@@ -181,7 +181,7 @@ FS.onsubmit=async e=>{
     ['name','nameEn','tagline','about','contactEmail','primary'].forEach(k=>SITE[k]=FS[k].value.trim());
     SITE.categories=FS.categories.value.split('\n').map(s=>s.trim()).filter(Boolean);
     SITE.ticker=FS.ticker.value.split('\n').map(s=>s.trim()).filter(Boolean);
-    SITE.social={};['facebook','instagram','x','youtube','telegram','tiktok'].forEach(k=>SITE.social[k]=FS['s_'+k].value.trim());
+    SITE.social={};['facebook','instagram','x','youtube','telegram','tiktok','whatsapp'].forEach(k=>SITE.social[k]=FS['s_'+k].value.trim());
     if(logoBlob){const ext=logoBlob.name.split('.').pop().toLowerCase();const p=`media/images/logo-${Date.now()}.${ext}`;await putFile(p,await blob64(logoBlob),'شعار جديد');SITE.logo=p;logoBlob=null;}
     siteSha=await saveJSON('data/site.json',SITE,'تحديث إعدادات الموقع',()=>siteSha);
     document.documentElement.style.setProperty('--red',SITE.primary);fillCats();toast('تم حفظ الإعدادات ✓');
