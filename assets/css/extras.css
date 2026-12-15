@@ -73,3 +73,6 @@
 #aiForm button{width:44px;height:44px;border-radius:50%;background:var(--red);color:#fff;font-size:1.1rem;transform:scaleX(-1);transition:.25s}
 #aiForm button:hover{transform:scaleX(-1) scale(1.08)}
 @media(max-width:600px){#ai{left:14px;bottom:14px}.ai-lb{display:none}#aiBtn{padding:0;width:56px;justify-content:center}#aiPanel{position:fixed;left:12px;right:12px;bottom:84px;width:auto}}
+
+@media(max-width:900px){.slide .in{padding-inline:60px}}
+@media(max-width:600px){.sl-arr{display:none}.slide .in{padding-inline:20px}}
