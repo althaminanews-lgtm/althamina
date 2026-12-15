@@ -46,7 +46,7 @@ $('#fLogin').onsubmit=async e=>{
   const sess=ss('gh');if(sess){Object.assign(S,JSON.parse(sess));return start();}
   guessRepo();show('vConnect');
 };
-function guessRepo(){const h=location.hostname.match(/^([\w-]+)\.github\.io$/);if(h){$('#cOwner').value=h[1];const seg=location.pathname.split('/').filter(Boolean)[0];$('#cRepo').value=seg&&!seg.endsWith('.html')?seg:`${h[1]}.github.io`;}}
+function guessRepo(){$('#cOwner').value='althaminanews-lgtm';$('#cRepo').value='althamina';const h=location.hostname.match(/^([\w-]+)\.github\.io$/);if(h){$('#cOwner').value=h[1];const seg=location.pathname.split('/').filter(Boolean)[0];$('#cRepo').value=seg&&!seg.endsWith('.html')?seg:`${h[1]}.github.io`;}}
 $('#fConn').onsubmit=async e=>{
   e.preventDefault();$('#cErr').textContent='';
   S.owner=$('#cOwner').value.trim();S.repo=$('#cRepo').value.trim();S.token=$('#cTok').value.trim();
