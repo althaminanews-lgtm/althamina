@@ -197,3 +197,47 @@ $('#backup').onclick=()=>{const a=document.createElement('a');a.href=URL.createO
 
 // auto-resume within the same tab
 if(ss('pwok')&&ss('gh')){Object.assign(S,JSON.parse(ss('gh')));start();}
+
+
+// ---- categories manager
+function catCount(c){return NEWS.filter(n=>n.category==c).length;}
+async function saveCats(msg,newsToo){
+  SITE.categories=SITE.categories.filter(Boolean);
+  siteSha=await saveJSON('data/site.json',SITE,msg,()=>siteSha);
+  if(newsToo)await commitNews(msg);
+  fillCats();FS.categories.value=SITE.categories.join('\n');renderCats();
+}
+function renderCats(){
+  const C=SITE.categories||[];
+  $('#catList').innerHTML=C.map((c,i)=>`<div class="ai" style="animation-delay:${i*40}ms"><div class="th">🗂</div>
+   <div class="tx"><input value="${esc(c)}" data-i="${i}" class="cin" style="margin:0"><div class="meta">${catCount(c)} خبر</div></div>
+   <div class="ac"><button onclick="moveCat(${i},-1)" ${i?'':'disabled'}>⬆</button><button onclick="moveCat(${i},1)" ${i<C.length-1?'':'disabled'}>⬇</button>
+   <button onclick="renameCat(${i})">💾 حفظ الاسم</button><button class="del" onclick="delCat(${i})">🗑 حذف</button></div></div>`).join('')||'<div class="empty">لا توجد أقسام بعد</div>';
+}
+async function addCat(name){
+  name=(name||'').trim();if(!name)return toast('اكتب اسم القسم',1);
+  if((SITE.categories||[]).includes(name))return toast('هذا القسم موجود',1);
+  (SITE.categories=SITE.categories||[]).push(name);
+  try{await saveCats('قسم جديد: '+name);toast('تمت إضافة القسم ✓');return true;}catch(e){SITE.categories.pop();toast(e.message,1);}
+}
+async function renameCat(i){
+  const old=SITE.categories[i],nw=document.querySelector(`.cin[data-i="${i}"]`).value.trim();
+  if(!nw||nw==old)return;if(SITE.categories.includes(nw))return toast('الاسم مستخدم',1);
+  SITE.categories[i]=nw;let n=0;NEWS.forEach(x=>{if(x.category==old){x.category=nw;n++;}});
+  try{await saveCats(`إعادة تسمية القسم: ${old} ← ${nw}`,n>0);toast(`تم تغيير الاسم ✓ (${n} خبر)`);}catch(e){toast(e.message,1);}
+}
+async function moveCat(i,d){const C=SITE.categories;[C[i],C[i+d]]=[C[i+d],C[i]];try{await saveCats('ترتيب الأقسام');}catch(e){toast(e.message,1);}}
+async function delCat(i){
+  const c=SITE.categories[i],n=catCount(c);
+  let to=null;
+  if(n){const others=SITE.categories.filter(x=>x!=c);
+    to=prompt(`القسم «${c}» فيه ${n} خبر.\nاكتب اسم القسم الذي تُنقل إليه الأخبار:\n${others.join('، ')}`,others[0]||'');
+    if(to===null)return;to=to.trim();if(!others.includes(to))return toast('اسم القسم غير موجود',1);}
+  else if(!confirm(`حذف القسم «${c}»؟`))return;
+  SITE.categories.splice(i,1);if(n)NEWS.forEach(x=>{if(x.category==c)x.category=to;});
+  try{await saveCats('حذف القسم: '+c,n>0);toast('تم حذف القسم ✓');}catch(e){toast(e.message,1);}
+}
+$('#catAdd').onclick=async()=>{if(await addCat($('#catNew').value))$('#catNew').value='';};
+$('#catNew').onkeydown=e=>{if(e.key=='Enter'){e.preventDefault();$('#catAdd').click();}};
+document.querySelector('.nv[data-v="cats"]').addEventListener('click',renderCats);
+$('#eCatAdd').onclick=async()=>{const n=prompt('اسم القسم الجديد:');if(n&&await addCat(n))F.category.value=n.trim();};
