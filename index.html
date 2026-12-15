@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الثامنة | وكالة أنباء</title>
+<meta name="description" content="وكالة الثامنة الإخبارية — الخبر كما هو لحظة بلحظة">
+<meta property="og:title" content="الثامنة | وكالة أنباء">
+<meta property="og:image" content="assets/img/icon.svg">
+<meta name="theme-color" content="#D61122">
+<link rel="icon" href="assets/img/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div id="splash"><div class="s8"><svg viewBox="0 0 70 100"><circle cx="35" cy="28" r="20"/><circle cx="35" cy="70" r="24"/></svg></div></div>
+<div class="prog" id="prog"></div>
+<header>
+  <div class="wrap top">
+    <a class="brand" href="./"><span class="lock" id="logo"><img src="assets/img/icon.svg" alt=""><span><b data-k="name">الثامنة</b><small data-k="nameEn">AL-THAMINA NEWS</small></span></span></a>
+    <nav class="cats" id="cats"></nav>
+    <div class="tools">
+      <div class="search" id="search"><button class="ib" id="sbtn" aria-label="بحث">🔍</button><input id="q" placeholder="ابحث في الأخبار…"></div>
+      <button class="ib" id="theme" aria-label="الوضع">🌓</button>
+    </div>
+  </div>
+  <div class="ticker"><b><i></i>عاجل</b><div class="track" id="track"></div></div>
+</header>
+
+<main class="wrap">
+  <section class="hero" id="hero"><div class="sk" style="height:480px"></div><div class="sk" style="height:480px"></div></section>
+  <div class="sec-h rv"><h3 id="secTitle">آخر الأخبار</h3><span class="meta" id="count"></span></div>
+  <section class="grid" id="grid"></section>
+  <button class="more" id="more" hidden>تحميل المزيد</button>
+  <div id="videos"></div>
+</main>
+
+<footer>
+  <div class="wrap fg">
+    <div><span class="lock big" id="flogo"><img src="assets/img/icon.svg" alt=""><span><b data-k="name">الثامنة</b><small data-k="nameEn">AL-THAMINA NEWS</small></span></span><p id="about"></p></div>
+    <div><h5>الأقسام</h5><ul id="fcats"></ul></div>
+    <div><h5>تابعنا</h5><div class="soc" id="soc"></div><p id="mail" style="margin-top:12px"></p></div>
+  </div>
+  <p class="copy">© <span id="yr"></span> <span id="cname">الثامنة</span> — جميع الحقوق محفوظة</p>
+</footer>
+
+<div id="modal"><article class="art" id="art"></article></div>
+<button id="totop" aria-label="للأعلى">↑</button>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

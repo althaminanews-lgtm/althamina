@@ -1,0 +1,12 @@
+{
+  "name": "الثامنة",
+  "nameEn": "AL-THAMINA NEWS",
+  "tagline": "الخبر كما هو… لحظة بلحظة",
+  "about": "وكالة الثامنة الإخبارية — تغطية مستقلة وسريعة للأخبار المحلية والعربية والدولية.",
+  "primary": "#D61122",
+  "logo": "assets/img/icon.svg",
+  "categories": ["محلي", "عربي", "دولي", "اقتصاد", "رياضة", "فن"],
+  "ticker": ["مرحباً بكم في وكالة الثامنة الإخبارية", "تابعونا لآخر الأخبار العاجلة"],
+  "social": {"facebook": "", "instagram": "", "x": "", "youtube": "", "telegram": "", "tiktok": ""},
+  "contactEmail": "althaminanews@gmail.com"
+}

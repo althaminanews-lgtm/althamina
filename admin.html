@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>لوحة الإدارة | الثامنة</title>
+<link rel="icon" href="assets/img/icon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body>
+<!-- LOGIN -->
+<section id="vLogin" class="gate">
+  <form class="box pop" id="fLogin">
+    <img src="assets/img/icon.svg" class="gicon" alt="">
+    <h2>لوحة إدارة الثامنة</h2><p class="mu">أدخل كلمة سر الإدارة</p>
+    <input type="password" id="pw" placeholder="كلمة السر" autocomplete="current-password" required>
+    <button class="btn">دخول</button><p class="err" id="lErr"></p>
+  </form>
+</section>
+<!-- CONNECT -->
+<section id="vConnect" class="gate" hidden>
+  <form class="box pop" id="fConn">
+    <h2>ربط GitHub</h2>
+    <p class="mu">التخزين يتم في مستودعك على GitHub. أدخل بيانات المستودع ومفتاح الوصول (Token).</p>
+    <label>اسم الحساب (Owner)<input id="cOwner" required></label>
+    <label>اسم المستودع (Repo)<input id="cRepo" required></label>
+    <label>مفتاح الوصول (Fine-grained Token)<input type="password" id="cTok" required placeholder="github_pat_..."></label>
+    <label class="chk"><input type="checkbox" id="cRem"> تذكّرني على هذا الجهاز (مشفّر بكلمة السر)</label>
+    <button class="btn">اتصال</button><p class="err" id="cErr"></p>
+    <details class="help"><summary>كيف أحصل على المفتاح؟</summary>
+      <ol><li>GitHub ← Settings ← Developer settings ← Personal access tokens ← Fine-grained tokens</li>
+      <li>Generate new token، واختر Only select repositories ثم مستودع الموقع</li>
+      <li>Repository permissions ← Contents: Read and write</li><li>انسخ المفتاح والصقه هنا</li></ol></details>
+  </form>
+</section>
+<!-- APP -->
+<section id="vApp" hidden>
+  <aside class="sb">
+    <div class="sblogo"><span class="lock"><img src="assets/img/icon.svg" alt=""><span><b data-k="name">الثامنة</b><small data-k="nameEn">AL-THAMINA NEWS</small></span></span></div>
+    <button class="nv on" data-v="list">📰 الأخبار</button>
+    <button class="nv" data-v="edit" id="nvNew">➕ خبر جديد</button>
+    <button class="nv" data-v="media">🗂 الوسائط</button>
+    <button class="nv" data-v="settings">⚙️ إعدادات الموقع</button>
+    <div class="sp"></div>
+    <a class="nv" href="./" target="_blank">🌐 عرض الموقع</a>
+    <button class="nv" id="logout">🚪 خروج</button>
+  </aside>
+  <main class="mn">
+    <div class="stats" id="stats"></div>
+    <!-- list -->
+    <div class="view" id="v-list">
+      <div class="bar"><h2>كل الأخبار</h2><input id="lq" placeholder="بحث…"><select id="lc"></select></div>
+      <div id="list" class="alist"></div>
+    </div>
+    <!-- edit -->
+    <div class="view" id="v-edit" hidden>
+      <div class="bar"><h2 id="eTitle">خبر جديد</h2></div>
+      <form id="fEdit" class="panel">
+        <div class="types">
+          <label><input type="radio" name="type" value="text" checked><span>📝 نص</span></label>
+          <label><input type="radio" name="type" value="image"><span>🖼 صور</span></label>
+          <label><input type="radio" name="type" value="video"><span>🎬 فيديو</span></label>
+        </div>
+        <label>العنوان *<input name="title" required maxlength="200"></label>
+        <label>الملخص<textarea name="summary" rows="2" maxlength="400"></textarea></label>
+        <label>نص الخبر<textarea name="body" rows="9"></textarea></label>
+        <div class="row">
+          <label>القسم<select name="category" id="eCat"></select></label>
+          <label>الكاتب<input name="author"></label>
+          <label>التاريخ<input type="datetime-local" name="date"></label>
+        </div>
+        <div class="row chks">
+          <label class="chk"><input type="checkbox" name="breaking"> عاجل (يظهر في الشريط)</label>
+          <label class="chk"><input type="checkbox" name="featured"> خبر رئيسي (يظهر في الواجهة)</label>
+        </div>
+        <div class="blk" id="bImg">
+          <h4>الصور <small class="mu">(الأولى هي الغلاف — اسحب وأفلت أو اختر، تُضغط تلقائياً)</small></h4>
+          <div class="drop" id="drop"><input type="file" id="fImgs" accept="image/*" multiple><span>⬆ اسحب الصور هنا أو اضغط للاختيار</span></div>
+          <div class="thumbs" id="thumbs"></div>
+        </div>
+        <div class="blk" id="bVid" hidden>
+          <h4>الفيديو</h4>
+          <label>رابط الفيديو (YouTube / Vimeo / Facebook / TikTok / رابط مباشر mp4)<input name="video" id="eVid" placeholder="https://youtube.com/watch?v=..."></label>
+          <div class="or">أو ارفع ملف فيديو إلى GitHub (حتى 25 ميغابايت)</div>
+          <input type="file" id="fVid" accept="video/mp4,video/webm">
+          <div class="vprev" id="vprev"></div>
+        </div>
+        <div class="acts"><button class="btn" id="save">💾 نشر الخبر</button><button type="button" class="btn ghost" id="cancel">إلغاء</button></div>
+        <div class="progress" id="prog2" hidden><i></i><span></span></div>
+      </form>
+    </div>
+    <!-- media -->
+    <div class="view" id="v-media" hidden>
+      <div class="bar"><h2>ملفات الوسائط في GitHub</h2><button class="btn sm" id="mRef">تحديث</button></div>
+      <div id="mlist" class="mgrid"></div>
+    </div>
+    <!-- settings -->
+    <div class="view" id="v-settings" hidden>
+      <div class="bar"><h2>إعدادات الموقع</h2></div>
+      <form id="fSet" class="panel">
+        <div class="row"><label>اسم الموقع<input name="name"></label><label>الاسم بالإنجليزية<input name="nameEn"></label></div>
+        <label>الشعار النصي (Tagline)<input name="tagline"></label>
+        <label>نبذة (تظهر في التذييل)<textarea name="about" rows="3"></textarea></label>
+        <div class="row"><label>اللون الرئيسي<input type="color" name="primary"></label><label>بريد التواصل<input name="contactEmail"></label></div>
+        <label>الأقسام (قسم في كل سطر)<textarea name="categories" rows="6"></textarea></label>
+        <label>نصوص الشريط الإخباري الثابتة (سطر لكل نص)<textarea name="ticker" rows="4"></textarea></label>
+        <h4>روابط التواصل</h4>
+        <div class="row"><label>فيسبوك<input name="s_facebook"></label><label>إنستغرام<input name="s_instagram"></label><label>X<input name="s_x"></label></div>
+        <div class="row"><label>يوتيوب<input name="s_youtube"></label><label>تيليغرام<input name="s_telegram"></label><label>تيك توك<input name="s_tiktok"></label></div>
+        <h4>الشعار</h4>
+        <div class="row"><img id="sLogo" class="slogo"><label>تغيير أيقونة الشعار (PNG/SVG)<input type="file" id="fLogo" accept="image/png,image/webp,image/svg+xml"></label></div>
+        <h4>تغيير كلمة سر الإدارة</h4>
+        <div class="row"><label>كلمة السر الجديدة<input type="password" id="npw" autocomplete="new-password"></label><button type="button" class="btn ghost sm" id="chpw">تحديث كلمة السر</button></div>
+        <div class="acts"><button class="btn">💾 حفظ الإعدادات</button><button type="button" class="btn ghost" id="backup">⬇ نسخة احتياطية</button></div>
+      </form>
+    </div>
+  </main>
+</section>
+<div id="toast"></div>
+<script src="assets/js/app-shared.js"></script>
+<script src="assets/js/admin.js"></script>
+</body>
+</html>
