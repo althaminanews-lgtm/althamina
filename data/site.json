@@ -5,8 +5,26 @@
   "about": "وكالة الثامنة الإخبارية — تغطية مستقلة وسريعة للأخبار المحلية والعربية والدولية.",
   "primary": "#D61122",
   "logo": "assets/img/icon.svg",
-  "categories": ["محلي", "عربي", "دولي", "اقتصاد", "رياضة", "فن"],
-  "ticker": ["مرحباً بكم في وكالة الثامنة الإخبارية", "تابعونا لآخر الأخبار العاجلة"],
-  "social": {"facebook": "", "instagram": "", "x": "", "youtube": "", "telegram": "", "tiktok": ""},
+  "categories": [
+    "محلي",
+    "عربي",
+    "دولي",
+    "اقتصاد",
+    "رياضة",
+    "فن"
+  ],
+  "ticker": [
+    "مرحباً بكم في وكالة الثامنة الإخبارية",
+    "تابعونا لآخر الأخبار العاجلة"
+  ],
+  "social": {
+    "facebook": "https://www.facebook.com/althaminanews/",
+    "instagram": "https://www.instagram.com/althaminanews/",
+    "x": "",
+    "youtube": "https://www.youtube.com/channel/UCN2MInOuz2mf7NWf0IQQtpQ",
+    "telegram": "",
+    "tiktok": "https://www.tiktok.com/@althaminanews?lang=ar",
+    "whatsapp": "https://wa.me/9647779394907"
+  },
   "contactEmail": "althaminanews@gmail.com"
 }
