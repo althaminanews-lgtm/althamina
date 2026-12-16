@@ -13,7 +13,7 @@
     ],
     "video": "",
     "breaking": false,
-    "featured": false,
+    "featured": true,
     "createdAt": "2026-12-16T07:41:00.000Z"
   },
   {
@@ -251,7 +251,7 @@
     ],
     "video": "",
     "breaking": true,
-    "featured": true,
+    "featured": false,
     "createdAt": "2026-12-16T00:00:00.000Z"
   }
 ]
